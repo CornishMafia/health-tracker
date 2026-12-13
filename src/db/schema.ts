@@ -25,3 +25,14 @@ export const periodDay = pgTable("period_day", {
 }, 
     (t) => [unique().on(t.userId, t.date)]
 );
+
+export const session = pgTable("session", {
+    id: text("id").primaryKey(),
+    userId: integer("user_id")
+        .notNull()
+        .references(() => appUser.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", {withTimezone: true}).defaultNow().notNull(),
+    expiresAt: timestamp("expires_at", {withTimezone: true}).notNull(),
+    lastSeenAt: timestamp("last_seen_at", {withTimezone: true}).defaultNow().notNull(),
+});
+
